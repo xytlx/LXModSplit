@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-{{jsHash}}'; style-src 'sha256-{{cssHash}}'; img-src data:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXModSplit · 模组故障分组排查助手</title>
+<link rel="icon" href="{{logo}}">
+<style>{{css}}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header><div class="wrap row between">
+  <div class="row brand"><img src="{{logo}}" width="38" height="38" alt="">LXModSplit<span class="offline">本地离线</span></div>
+  <nav id="menu" class="row" aria-label="清单和记录"></nav>
+</div></header>
+<div class="wrap">
+  <div id="message" role="alert" tabindex="-1" hidden></div>
+  <main id="main" tabindex="-1">
+    <h1>模组故障分组排查助手</h1>
+    <p>请使用新版 Edge 或 Chrome 打开完整网页，并允许本地 JavaScript 运行。</p>
+  </main>
+  <footer class="row between">
+    <span>清单仅留在当前页面，关闭或刷新前请导出记录。</span>
+    <div class="row"><span>v{{version}}</span><button id="license" class="link">MIT 许可</button></div>
+  </footer>
+</div>
+<input type="file" id="import" accept=".json" hidden>
+<input type="file" id="files" multiple hidden>
+<input type="file" id="txt" accept=".txt" hidden>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<template id="art">{{illustration}}</template>
+<template id="terms"><pre>{{license}}</pre></template>
+<script>{{script}}</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "lxmodsplit",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "离线模组故障分组排查助手",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "browser": "node tests/browser.cjs"
+  }
+}

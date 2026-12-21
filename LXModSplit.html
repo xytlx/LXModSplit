@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-7AtQoITPQW1Yb6z5nSnoYKKrk8z4/RwocbLONROKXmg='; style-src 'sha256-GBvjKbFgXwmdZtAu4rgn0JbtYPL4b2lt6cbtcbSP/cw='; img-src data:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXModSplit · 模组故障分组排查助手</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImluayIgeDI9Ii44IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM1NDRlZTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyODI1NzYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMzAiIGZpbGw9InVybCgjaW5rKSIvPgogIDxwYXRoIGQ9Ik02NCA0NHYxMk0zNCA3NlY1OWg2MHYxNyIgc3Ryb2tlPSIjZGVkZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJtNjQgMTAgMjQgMTItMjQgMTItMjQtMTJ6Ii8+CiAgPHBhdGggZmlsbD0iI2QxZDJmZiIgZD0ibTQwIDI2IDIyIDExdjE2TDQwIDQyeiIvPgogIDxwYXRoIGZpbGw9IiNhY2FhZmYiIGQ9Ik04OCAyNiA2NiAzN3YxNmwyMi0xMXoiLz4KICA8cGF0aCBmaWxsPSIjOTVmZmUwIiBkPSJtMzQgNjggMjMgMTItMjMgMTItMjMtMTJ6Ii8+CiAgPHBhdGggZmlsbD0iIzRlZTVjNiIgZD0ibTExIDg0IDIxIDExdjIybC0yMS0xMXoiLz4KICA8cGF0aCBmaWxsPSIjMjBiNWFkIiBkPSJNNTcgODQgMzYgOTV2MjJsMjEtMTF6Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZTNhYiIgZD0ibTk0IDY4IDIzIDEyLTIzIDEyLTIzLTEyeiIvPgogIDxwYXRoIGZpbGw9IiNmZmJlNjgiIGQ9Im03MSA4NCAyMSAxMXYyMmwtMjEtMTF6Ii8+CiAgPHBhdGggZmlsbD0iI2Y1OGE1MyIgZD0iTTExNyA4NCA5NiA5NXYyMmwyMS0xMXoiLz4KPC9zdmc+Cg==">
+<style>:root {
+  color-scheme:light;
+  --fg:#191c38; --muted:#59647e; --paper:#fff; --bg:#f5f6fc;
+  --line:#dce0ed; --action:#5046d8; --hover:#3d33bb; --soft:#efefff;
+  --green:#076752; --mint:#e0f8ef; --orange:#904809; --amber:#fff2dc;
+  --radius:20px;
+  font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+  color:var(--fg); background:var(--bg); line-height:1.6;
+  overflow-wrap:anywhere;
+}
+* {box-sizing:border-box; min-width:0}
+body,h1,h2,p,ol,ul,pre {margin:0}
+body {padding-bottom:env(safe-area-inset-bottom)}
+.wrap {max-width:1120px; width:92%; margin:auto}
+.row {display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.between {justify-content:space-between}
+.end {justify-content:flex-end}
+.i {width:1.18em; height:1.18em; stroke:currentColor; stroke-width:1.85; fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:-.2em}
+header {background:var(--paper); border-bottom:1px solid var(--line)}
+header>.row {min-height:76px; padding:12px 0}
+.brand {font-size:1.32rem; font-weight:750; letter-spacing:-.03em}
+.offline,.tag,.eyebrow {display:inline-flex; gap:7px; align-items:center; border-radius:8px; font-size:.79rem; padding:3px 10px; font-weight:600; letter-spacing:.02em}
+.offline {background:var(--mint); color:var(--green); margin-left:5px}
+.offline:before {content:""; width:7px; height:7px; border-radius:50%; background:#11a379}
+button,input,textarea {font:inherit; color:inherit; max-width:100%}
+button,summary,label.unit,input[type=checkbox] {cursor:pointer; touch-action:manipulation}
+button {display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #cdd1e2; font-size:.93rem; font-weight:600; background:var(--paper); min-height:44px; padding:8px 16px; line-height:1.4; border-radius:11px; transition:background-color .16s,border-color .16s}
+button:hover,label.unit:hover {background:#f4f4ff; border-color:#968ff2}
+button:active {filter:brightness(.92)}
+button.link {border:none; background:none; padding-inline:8px; color:var(--muted)}
+button.link:hover {color:var(--action); background:var(--soft)}
+.primary {background:var(--action); color:white; border-color:transparent}
+.primary:hover {background:var(--hover)}
+.soft {background:var(--soft); border-color:transparent; color:var(--action)}
+.light {color:#2b2867; border-color:transparent; padding-inline:24px}
+.large {min-height:52px; width:100%; font-size:1rem; margin-top:20px}
+:focus-visible {outline:3px solid #4b64cf; outline-offset:3px}
+.demo :focus-visible {outline-color:#fff}
+main:focus,#message:focus {outline:0}
+.skip {position:absolute; top:-30rem; left:5%; padding:10px; background:white}
+.skip:focus {top:2px}
+.steps {display:flex; list-style:none; align-items:center; padding:0; margin:32px auto; max-width:780px}
+.steps li {display:flex; flex:1; align-items:center; gap:10px; color:var(--muted); font-weight:500; font-size:.93rem}
+.steps li:last-child {flex:none}
+.steps li:not(:last-child):after {content:""; height:1px; flex:1; min-width:10px; margin:0 18px 0 8px; background:#cdd2e2}
+.steps b {display:grid; place-items:center; width:30px; height:30px; flex:none; border-radius:50%; color:#515b79; background:#e5e8f4}
+.steps [aria-current],.steps .past {color:var(--action); font-weight:700}
+.steps [aria-current] b {background:var(--action); color:white; box-shadow:0 0 0 4px #e5e4fc}
+.steps .past b {background:var(--soft); color:var(--action); border:1px solid #c5c1f8}
+h1,h2 {line-height:1.35}
+h1 {font-size:clamp(1.65rem,2.65vw,2.25rem); letter-spacing:-.02em}
+h2 {font-size:1.23rem}
+p {color:var(--muted); margin:8px 0 0}
+.intro {margin:0 0 23px}
+.landing {display:grid; grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr); gap:24px}
+.card,.safety {border:1px solid var(--line); border-radius:var(--radius); background:white; padding:28px 32px; box-shadow:0 5px 20px #25204e06}
+.hint,.small,#count,.field span,.context,.history p,.evidence span,.guide,footer {font-size:.91rem; color:var(--muted)}
+.small,#count,.field span,footer {font-size:.85rem}
+.field {display:block; font-weight:600; margin:20px 0 8px}
+.field span {font-weight:400; margin-left:6px}
+input:not([type=checkbox]),textarea {width:100%; border:1px solid #aab3cb; background:#fcfcff; border-radius:11px; padding:10px 14px; min-height:46px}
+textarea {min-height:164px; resize:vertical; display:block; margin:15px 0 12px; line-height:1.65}
+::placeholder {opacity:1; color:#68738b}
+.inputs button {flex:1 1 165px}
+.side {display:flex; flex-direction:column; gap:16px}
+.demo {position:relative; background:radial-gradient(ellipse at 74% 12%,#534bb7,transparent 65%),#27245f; padding:24px 30px 28px; border-radius:var(--radius); color:white; flex:1; display:flex; flex-direction:column; align-items:flex-start; justify-content:center}
+.eyebrow {color:#eae8ff; background:#ffffff12; border:1px solid #ffffff30; font-size:.8rem}
+.demo>svg {width:min(100%,300px); margin:-7px auto 10px}
+.demo h2 {font-size:1.43rem}
+.demo p {color:#deddfd; font-size:.96rem; margin:10px 0 20px}
+.safety {display:flex; gap:12px; padding:20px 22px; background:#eceffc; border-color:#dbe0f6}
+.safety .i {color:var(--action); font-size:1.3rem}
+.safety p,.tips p {margin-top:4px; font-size:.91rem}
+footer {padding:16px 0 24px; margin-top:10px}
+footer button.link {font-size:inherit}
+.tips,.pair,.answers {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+.tips {background:#f6f6ff; padding:18px; border-radius:12px; margin-bottom:22px}
+.tips strong,.tips .i {color:var(--hover)}
+#search {width:min(100%,285px)}
+.toolbar {margin:16px 0}
+#units,.column ul {overflow:auto; padding:0 4px; max-height:350px; scrollbar-color:#b1b7ce transparent}
+.unit,.column li,.evidence {display:flex; align-items:center; gap:14px; padding:11px; border-bottom:1px solid var(--line)}
+.unit:has(:checked) {background:var(--soft)}
+.unit input {width:20px; height:20px; accent-color:var(--action); flex:none}
+.unit bdi {display:block}
+.unit .tag,.column .tag {margin-left:auto; flex:none}
+.tag {color:var(--muted); background:#eff1f8}
+.purple {color:var(--hover); background:#eae7ff}
+.actions {margin-top:20px}
+.context {margin:0 0 10px}
+.context strong,.evidence strong {color:var(--fg)}
+.pair {margin:16px 0 24px}
+.column {border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.column .row {padding:6px 14px; min-height:57px}
+.column button.link {color:inherit}
+.column h2 {font-size:1.07rem; display:flex; gap:8px; align-items:center}
+.keep .row,.notice {background:var(--mint); color:var(--green)}
+.pause .row,.warning {background:var(--amber); color:var(--orange)}
+.column ul {max-height:290px}
+.column li {font-size:.97rem}
+.column li:last-child {border:0}
+.simulation {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background:var(--soft); border-radius:12px; padding:14px; margin-bottom:22px; color:var(--hover)}
+.answers {grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:18px 0}
+.answers button {min-height:50px}
+.answers button[aria-pressed=true] {color:var(--hover); background:var(--soft); box-shadow:inset 0 0 0 2px var(--action); border-color:transparent}
+.feedback input {flex:1 1 260px}
+.feedback button {min-height:48px; padding-inline:38px}
+.history,#summary {margin-top:20px}
+#rows {margin-top:12px}
+details {border-top:1px solid var(--line)}
+summary {padding:12px 2px; font-weight:500}
+summary strong {margin-left:12px; color:var(--hover)}
+summary:hover {color:var(--action)}
+.detail {padding:4px 14px 14px; background:#f8f9fd; border-radius:10px; margin-bottom:12px}
+.detail .row,#summary button {margin-top:14px}
+article {padding:20px; border-radius:12px; background:#f7f8fe; margin:18px 0}
+article h2 {font-size:1.08rem; color:var(--hover)}
+article p {font-size:.93rem}
+.warning,.notice {padding:14px 18px; border-radius:12px; margin:16px 0}
+dialog {border:0; width:min(92%,560px); max-height:86dvh; color:var(--fg); padding:28px; border-radius:var(--radius)}
+dialog::backdrop {background:#16173380}
+dialog .end,dialog details {margin-top:18px}
+dialog ul,.guide {padding-left:22px; margin:12px 0}
+.guide li {margin-bottom:6px}
+pre {white-space:pre-wrap; font-size:.85rem; margin:16px 0}
+@media(max-width:900px) {
+  .wrap {width:94%}
+  .card,.demo {padding:22px}
+  .landing {gap:16px; grid-template-columns:minmax(0,1.4fr) minmax(270px,1fr)}
+  .answers {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps li:not(:last-child):after {margin:0 12px 0 2px}
+}
+@media(max-width:740px) {
+  :root {--radius:15px}
+  .wrap {width:92%}
+  .brand {font-size:1.17rem}
+  .brand img {width:32px; height:32px}
+  header>.row {padding:12px 0 4px; gap:6px}
+  nav.row {gap:4px}
+  button {padding:8px 12px; font-size:.92rem}
+  nav button,nav button.link {padding:6px 8px; gap:5px; font-size:.85rem}
+  .steps {margin:20px auto}
+  .steps li,.steps li:last-child {flex:1; text-align:center; flex-direction:column; font-size:.83rem; gap:6px}
+  .steps li:not(:last-child):after {display:none}
+  .steps b {width:26px; height:26px}
+  .landing,.pair,.tips {grid-template-columns:minmax(0,1fr)}
+  .card,dialog {padding:18px}
+  .intro {margin-bottom:17px}
+  .intro p {font-size:.94rem}
+  .demo>svg {width:min(90%,260px)}
+  textarea {min-height:148px}
+  .inputs button {flex-basis:145px}
+  .toolbar {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar .link {grid-column:span 2}
+  .answers {gap:8px}
+  .answers button,.toolbar button {padding-inline:6px; gap:5px}
+  .feedback button,.simulation button {width:100%}
+  .context {gap:0}
+  .pair,.tips {gap:12px}
+  article {padding:14px}
+  .column ul {max-height:235px}
+  .evidence {padding:12px 0; gap:4px}
+  footer.row {gap:0}
+}
+@media(max-width:360px) {
+  .card {padding:14px}
+  .answers button,.toolbar button {font-size:.85rem}
+  .offline {margin-left:0}
+}
+.column .expand {display:flex; width:100%; color:var(--action); background:#f6f7fe; border:none; border-radius:0}
+.column .expand[hidden],#quickDemo {display:none}
+.column ul.expanded {max-height:none}
+.trail {margin:0 0 10px; font-size:.91rem; color:var(--hover)}
+@media(max-width:740px) {
+  #quickDemo {display:inline-flex; color:var(--action)}
+  nav.row {justify-content:space-between}
+  header nav.row {width:100%}
+  nav button .i {display:none}
+}
+@media(min-width:741px) and (max-height:820px) {
+  header>.row {min-height:60px; padding-block:8px}
+  .steps {margin-block:19px}
+  .intro {margin-bottom:16px}
+  .input {padding-block:20px}
+  textarea {min-height:136px; margin-block:10px}
+  .field {margin-block:14px 6px}
+  .large {margin-top:16px}
+  .demo {padding-block:16px}
+  .demo>svg {width:min(88%,244px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  button {transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header><div class="wrap row between">
+  <div class="row brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImluayIgeDI9Ii44IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM1NDRlZTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyODI1NzYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMzAiIGZpbGw9InVybCgjaW5rKSIvPgogIDxwYXRoIGQ9Ik02NCA0NHYxMk0zNCA3NlY1OWg2MHYxNyIgc3Ryb2tlPSIjZGVkZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJtNjQgMTAgMjQgMTItMjQgMTItMjQtMTJ6Ii8+CiAgPHBhdGggZmlsbD0iI2QxZDJmZiIgZD0ibTQwIDI2IDIyIDExdjE2TDQwIDQyeiIvPgogIDxwYXRoIGZpbGw9IiNhY2FhZmYiIGQ9Ik04OCAyNiA2NiAzN3YxNmwyMi0xMXoiLz4KICA8cGF0aCBmaWxsPSIjOTVmZmUwIiBkPSJtMzQgNjggMjMgMTItMjMgMTItMjMtMTJ6Ii8+CiAgPHBhdGggZmlsbD0iIzRlZTVjNiIgZD0ibTExIDg0IDIxIDExdjIybC0yMS0xMXoiLz4KICA8cGF0aCBmaWxsPSIjMjBiNWFkIiBkPSJNNTcgODQgMzYgOTV2MjJsMjEtMTF6Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZTNhYiIgZD0ibTk0IDY4IDIzIDEyLTIzIDEyLTIzLTEyeiIvPgogIDxwYXRoIGZpbGw9IiNmZmJlNjgiIGQ9Im03MSA4NCAyMSAxMXYyMmwtMjEtMTF6Ii8+CiAgPHBhdGggZmlsbD0iI2Y1OGE1MyIgZD0iTTExNyA4NCA5NiA5NXYyMmwyMS0xMXoiLz4KPC9zdmc+Cg==" width="38" height="38" alt="">LXModSplit<span class="offline">本地离线</span></div>
+  <nav id="menu" class="row" aria-label="清单和记录"></nav>
+</div></header>
+<div class="wrap">
+  <div id="message" role="alert" tabindex="-1" hidden></div>
+  <main id="main" tabindex="-1">
+    <h1>模组故障分组排查助手</h1>
+    <p>请使用新版 Edge 或 Chrome 打开完整网页，并允许本地 JavaScript 运行。</p>
+  </main>
+  <footer class="row between">
+    <span>清单仅留在当前页面，关闭或刷新前请导出记录。</span>
+    <div class="row"><span>v0.1.0</span><button id="license" class="link">MIT 许可</button></div>
+  </footer>
+</div>
+<input type="file" id="import" accept=".json" hidden>
+<input type="file" id="files" multiple hidden>
+<input type="file" id="txt" accept=".txt" hidden>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<template id="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 210" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1" fill="#aaa9ff" opacity=".42"/>
+    </pattern>
+    <g id="block">
+      <path d="M0 18 34 0 68 18 34 36Z" fill="currentColor"/>
+      <path d="M0 18 34 36V74L0 56Z" fill="currentColor"/>
+      <path d="M0 18 34 36V74L0 56Z" fill="#231d78" opacity=".14"/>
+      <path d="M68 18 34 36V74L68 56Z" fill="currentColor"/>
+      <path d="M68 18 34 36V74L68 56Z" fill="#231d78" opacity=".32"/>
+      <path d="m1 18 33 18 33-18M34 36v37" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/>
+    </g>
+    <linearGradient id="rail">
+      <stop stop-color="#5af1ce"/><stop offset=".5" stop-color="#ebeaff"/><stop offset="1" stop-color="#ffca82"/>
+    </linearGradient>
+  </defs>
+  <rect width="340" height="210" fill="url(#dots)"/>
+  <g fill="none" stroke="#9390ec" stroke-width="1.2">
+    <path d="m36 126 134-71 134 71-134 70z" stroke-dasharray="5 5"/>
+    <path d="m36 126 134 70 134-70M93 46V30m-8 8h16m151 24V46m-8 8h16"/>
+    <circle cx="60" cy="81" r="3"/><circle cx="287" cy="88" r="3"/>
+  </g>
+  <path d="M83 120 170 75 257 120M170 75V45" fill="none" stroke="url(#rail)" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#201c66" stroke-width="1.6">
+    <path d="m35 148 48-26 48 26-48 26Z" stroke="#59e6cb"/>
+    <path d="m209 148 48-26 48 26-48 26Z" stroke="#ffc374"/>
+    <path d="m123 67 47-25 47 25-47 25Z" stroke="#afafff"/>
+  </g>
+  <use href="#block" x="136" y="3" color="#e5e5ff"/>
+  <use href="#block" x="49" y="84" color="#74f6d7"/>
+  <use href="#block" x="223" y="84" color="#ffd38c"/>
+  <path d="m57 122 8 12 10-11M240 125v11m-8-15v11" fill="none" stroke="#24225a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#fff" stroke-width="1.7"><circle cx="170" cy="132" r="8"/><path d="m176 138 8 8"/></g>
+</svg>
+</template>
+<template id="terms"><pre>MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></template>
+<script>(() => {
+'use strict'
+const maxRounds = 2048
+const invalidChar = /[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2066-\u2069\ufffd]/
+const invalid = '记录内容有误，请选择由本工具导出的完整 JSON 文件。'
+
+function requireValue(ok, message = invalid) {
+  if (!ok) throw new Error(message)
+}
+
+function checkNames(names) {
+  requireValue(names.length, '请先添加模组名称，每行一个。')
+  requireValue(names.length <= 512, '最多添加 512 个模组，请缩小清单。')
+  const seen = new Set()
+  for (const name of names) {
+    requireValue(typeof name === 'string' && name.length <= 260, '单个名称最多 260 个字符，请缩短后重试。')
+    requireValue(/[^\p{Cf}\p{Z}\p{Mn}]/u.test(name) && name === name.trim() && !/[\\/]/.test(name) && !invalidChar.test(name)
+      && name !== '.' && name !== '..' && name.isWellFormed(), '请检查空名称、路径或隐藏字符，每行填写一个有效名称。')
+    const key = name.normalize('NFC').toLowerCase()
+    requireValue(!seen.has(key), '名称重复「' + name + '」。请删除重复行或添加区分文字，大小写不作区分。')
+    seen.add(key)
+  }
+  return names
+}
+
+function parseNames(text) {
+  requireValue(typeof text === 'string' && text.length <= 524288, '清单过大，请缩短后重试。')
+  const lines = text.split(/\r\n?|\n/).map(s => s.trim()).filter(Boolean)
+  return checkNames(lines.map(line => line.replace(/^"(.*)"$/, '$1').split(/[\\/]/).pop().trim()))
+}
+
+function regroup(units, indices, action) {
+  const selected = new Set(indices)
+  requireValue(selected.size && indices.every(i => Number.isInteger(i) && units[i]), '请先勾选要操作的项目。')
+  const group = units.filter((_,i) => selected.has(i))
+  if (action === 'join') {
+    requireValue(group.length >= 2, '请至少勾选两项再组合。')
+    requireValue(group.every(u => u.fixed === group[0].fixed), '固定项和待测项不能直接组合，请先统一固定状态。')
+  }
+  return units.flatMap((u,i) => {
+    if (!selected.has(i)) return [u]
+    if (action === 'join') return u === group[0] ? [{names:group.flatMap(g => g.names), fixed:u.fixed}] : []
+    if (action === 'split') return u.names.map(name => ({names:[name], fixed:u.fixed}))
+    requireValue(['pin','unpin'].includes(action))
+    return [{...u, fixed:action === 'pin'}]
+  })
+}
+
+function validText(value) {
+  return typeof value === 'string' && value.length <= 160 && !invalidChar.test(value) && value.isWellFormed()
+}
+
+function start(units, symptom = '', demo = false) {
+  requireValue(Array.isArray(units) && units.length <= 512 && typeof demo === 'boolean')
+  const clean = units.map(unit => {
+    requireValue(unit && Array.isArray(unit.names) && unit.names.length && typeof unit.fixed === 'boolean')
+    return {names:[...unit.names], fixed:unit.fixed}
+  })
+  checkNames(clean.flatMap(u => u.names))
+  requireValue(clean.some(u => !u.fixed), '全部已固定，请至少取消一项固定，留下可测试的模组。')
+  requireValue(validText(symptom), '故障描述最多 160 字，请去掉隐藏字符。')
+  return {format:'LXModSplit', version:1, demo, symptom, units:clean, log:[]}
+}
+// Only variable unit indexes enter the search. Fixed units are always kept.
+function lists(session, on) {
+  const selected = new Set(on)
+  const keep = [], pause = []
+  session.units.forEach((unit,i) => {
+    const list = unit.fixed || selected.has(i) ? keep : pause
+    list.push(...unit.names)
+  })
+  return {keep,pause}
+}
+
+// Replayable protocol v1. A generator yields only an unobserved configuration.
+// The caller supplies a valid observation or leaves that request pending.
+function* protocol(units, evidence, candidates) {
+  const all = units.flatMap((u,i) => u.fixed ? [] : [i])
+  const lookup = on => evidence.get(on.join(','))
+  function* trial(on,phase) {
+    if (!lookup(on)) yield {on,phase}
+    return lookup(on).result === 'fail'
+  }
+
+  // Two passing halves can still fail together. Remove chunks, then individual
+  // units. Each accepted deletion is backed by a smaller failing observation.
+  function* minimize(on) {
+    let parts = 2
+    while (on.length > 1) {
+      let reduced = false
+      for (let i = 0; i < parts; i++) {
+        const from = Math.floor(i * on.length / parts)
+        const to = Math.floor((i+1) * on.length / parts)
+        const rest = on.slice(0,from).concat(on.slice(to))
+        if (yield* trial(rest,'interaction')) {
+          on = rest
+          parts = Math.min(on.length,Math.max(2,parts-1))
+          reduced = true
+          break
+        }
+      }
+      if (!reduced) {
+        if (parts === on.length) break
+        parts = Math.min(on.length,parts*2)
+      }
+    }
+    return on
+  }
+
+  function* investigate(on) {
+    if (on.length > 1) {
+      const mid = Math.floor(on.length / 2)
+      const left = on.slice(0,mid), right = on.slice(mid)
+      const first = yield* trial(left,'first')
+      const second = yield* trial(right,'second')
+      if (first) yield* investigate(left)
+      if (second) yield* investigate(right)
+      if (first || second) return
+      on = yield* minimize(on)
+    }
+    const controls = on.map(id => lookup(on.filter(i => i !== id)).round)
+    candidates.push({on,round:lookup(on).round,controls})
+  }
+
+  if (!(yield* trial(all,'full'))) return 'clean'
+  if (yield* trial([],'fixed')) return 'base'
+  let remaining = all
+  do {
+    yield* investigate(remaining)
+    const found = new Set(candidates.flatMap(c => c.on))
+    remaining = all.filter(i => !found.has(i))
+  } while (yield* trial(remaining,'remainder'))
+  return 'done'
+}
+
+function fields(obj, allowed) {
+  requireValue(obj && typeof obj === 'object' && !Array.isArray(obj)
+    && Object.keys(obj).every(k => allowed.includes(k)))
+}
+
+function review(session) {
+  const evidence = new Map(), candidates = [], history = []
+  const search = protocol(session.units,evidence,candidates)
+  let step = search.next(), conflict = null
+  requireValue(Array.isArray(session.log) && session.log.length <= maxRounds)
+  for (const event of session.log) {
+    fields(event,['result','note','revisit'])
+    const {result,note,revisit} = event
+    requireValue(!conflict && validText(note) && ['ok','fail','blocked','unsure'].includes(result))
+    const retry = revisit !== undefined
+    requireValue(retry ? Number.isInteger(revisit) && revisit > 0 && revisit <= history.length : !step.done)
+    const {on,phase} = retry ? history[revisit-1] : step.value
+    const round = history.length + 1
+    history.push({...event,phase,on,round})
+    if (result === 'blocked' || result === 'unsure') continue
+
+    // A failing subset of a passing configuration contradicts monotonicity,
+    // including a direct mismatch on retest. Stop before inferring any cause.
+    const mask = on.reduce((bits,i) => bits | (1n << BigInt(i)),0n)
+    for (const prev of evidence.values()) {
+      if (prev.result === result) continue
+      const failed = result === 'fail' ? mask : prev.mask
+      const passed = result === 'ok' ? mask : prev.mask
+      if ((failed & passed) === failed) {
+        conflict = [prev.round,round]
+        break
+      }
+    }
+    if (conflict) continue
+    const key = on.join(',')
+    if (!evidence.has(key)) evidence.set(key,{mask,result,round})
+    if (!step.done && key === step.value.on.join(',')) step = search.next()
+  }
+  const status = conflict ? 'conflict' : !step.done && history.length >= maxRounds ? 'limit'
+    : step.done ? step.value : 'test'
+  return {history, status, conflict, candidates:conflict ? [] : candidates,
+    next:status === 'test' ? step.value : null}
+}
+
+function record(session,result,note = '',revisit) {
+  requireValue(validText(note), '备注最多 160 字，请去掉隐藏字符。')
+  const event = revisit === undefined ? {result,note} : {result,note,revisit}
+  const pending = {...session,log:[...session.log,event]}
+  review(pending)
+  return pending
+}
+
+function rewind(session,round) {
+  requireValue(Number.isInteger(round) && round > 0 && round <= session.log.length)
+  return {...session,log:session.log.slice(0,round-1)}
+}
+
+function restore(text) {
+  requireValue(typeof text === 'string' && text.length <= 4194304)
+  let data
+  try { data = JSON.parse(text) } catch { throw new Error(invalid) }
+  fields(data,['format','version','demo','symptom','units','log'])
+  requireValue(data.format === 'LXModSplit' && data.version === 1 && typeof data.demo === 'boolean'
+    && validText(data.symptom) && Array.isArray(data.units))
+  for (const u of data.units) fields(u,['names','fixed'])
+  const session = start(data.units,data.symptom,data.demo)
+  session.log = data.log
+  review(session)
+  return session
+}
+
+const $ = id => document.getElementById(id)
+const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
+  .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const paths = {
+  load:'M4 14v5h16v-5 M12 3v12m-5-5 5 5 5-5',
+  open:'M3 7V5h7l2 2h8v3M3 8v11h16l3-8H7l-4 8',
+  list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
+  right:'M4 12h16m-7-7 7 7-7 7',
+  play:'M7 4v16l13-8Z',
+  shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6',
+  history:'M3 4v6h6M3.5 10a9 9 0 1 1 1 7M12 7v6l3 2',
+  info:'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18M12 11v5m0-9v.5',
+  pin:'M7 3h10l-1 8 3 3v1H5v-1l3-3ZM12 15v7',
+  group:'M3 3h7v7H3ZM14 14h7v7h-7ZM14 6h4v4M6 14v4h4',
+  check:'m4 12 5 5L20 6',
+  pause:'M8 5v14m8-14v14',
+  copy:'M9 8h11v13H9zM15 4V3H4v13h1',
+  back:'M9 5 3 11l6 6M3 11h11q7 0 7 8',
+  plus:'M5 12h14M12 5v14',
+  cross:'M6 6l12 12M18 6 6 18',
+  alert:'m12 3 10 17H2ZM12 9v4m0 3v.5',
+  file:'M5 3v18h14V9l-6-6ZM13 3v6h6M9 13h6m-6 4h4'
+}
+function icon(name) {
+  return name ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>` : ''
+}
+function btn(id,label,glyph='',kind='') {
+  return `<button id="${id}" class="${kind}">${icon(glyph)}${label}</button>`
+}
+const outcome = {fail:'故障复现',ok:'运行正常',blocked:'无法启动',unsure:'无法判断'}
+const phases = {
+  full:['全部启用','先用原配置确认目标故障。若刚刚已经复现，可直接记录结果。'],
+  fixed:['只留固定项','检查基础环境。没有固定项时，暂停清单里的全部模组。如果缺少必要前置，请先调整分组。'],
+  first:['测试前半组','只启用下方的保留项，按相同步骤重试。之后还会检查另一半。'],
+  second:['测试后半组','切换到另一半再试一次。两边都出错时，会分别继续排查。'],
+  interaction:['检查组合冲突','分开测试未能解释合用时的故障。逐步减少启用项，检查哪些组合仍会复现。'],
+  remainder:['复查剩余模组','暂时排除已找到的候选，再合测其余模组，检查是否还有其他故障。']
+}
+const demoNames = ['岚舟底座','薄荷灯塔','星盐风车','织波帆','雨巷邮筒','云涡镜','风铃码头','雾纸船']
+const demoSymptom = '打开浮岛地图后画面变白'
+let session = null, state = null, revisit = null
+let units = [], raw = '', symptom = '', stage = 'home'
+let selected = new Set(), query = '', result = '', note = '', menuAction = null
+let change = 0, dirty = false
+
+function notify(text, error = true) {
+  const box = $('message')
+  box.hidden = !text
+  box.textContent = text
+  box.className = error ? 'warning' : 'notice'
+  if (text) box.focus()
+}
+function modal(title,body,action=null,label='确定') {
+  menuAction = action
+  $('modal').innerHTML = `<h2 id="modalTitle">${title}</h2>${body}
+    <div class="row end">${btn('cancel',action ? '取消' : '关闭')}
+    ${action ? btn('accept',label,'','primary') : ''}</div>`
+  $('modal').showModal()
+}
+function confirmReplace(title,action) {
+  if (stage === 'home' && !raw.trim() && !symptom.trim()) return action()
+  modal(title,'<p>继续会替换当前页面的内容。需要保留进度时，请先取消并导出记录。未开始排查的清单可先复制保存。</p>',action,'继续')
+}
+function restoreHelp() {
+  const original = session ? session.units.flatMap(u=>u.names) : []
+  modal('怎样恢复原状',`<ol class="guide">
+    <li>先退出游戏。若用测试副本，切回原来的配置和存档。</li>
+    <li>若改了原配置，按测试前的截图或备份逐一还原开关、顺序、版本和设置。没有加入清单的项目也要核对。</li>
+    <li>核对存档备份，再在副本上确认能正常启动。排查期间不要覆盖原存档。</li></ol>
+    <p>本页不会切换模组。退回记录只会更改这里的方案。</p>
+    ${original.length ? `<details><summary>起始清单 · ${original.length} 个（假定原先都启用）</summary>
+    <ul>${original.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}`)
+}
+
+function render() {
+  change++
+  notify('')
+  const active = Boolean(session)
+  $('menu').innerHTML = btn('load','导入记录','open','link') +
+    (active ? btn('save','导出记录','load','soft') + btn('new',session.demo?'退出演示':'新排查','plus','link') : '') +
+    btn('restoreHelp','恢复原状','history','link') + (stage==='home' ? btn('quickDemo','体验演示','play','link') : '')
+  const index = ['home','groups','test','end'].indexOf(stage)
+  const steps = ['添加清单','设置分组','逐轮测试','查看结果']
+  $('main').innerHTML = `<ol class="steps" aria-label="排查步骤">${steps.map((name,i)=>
+    `<li class="${i<index?'past':''}" ${i===index?'aria-current="step"':''}><b>${i<index?icon('check'):i+1}</b>${name}</li>`
+  ).join('')}</ol>` + (stage === 'home' ? home() : stage === 'groups' ? groups() : workspace())
+  updateExpand()
+  $('main').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+function home() {
+  return `<div class="intro"><h1>模组故障分组排查助手</h1>
+    <p>每轮告诉你保留哪些模组、暂停哪些。你在游戏里手动测试，回来记录结果。</p></div>
+  <div class="landing">
+    <section class="card input">
+      <div class="row between"><h2><label for="names">添加模组清单</label></h2><span id="count">${countLines()}</span></div>
+      <p class="hint">只列当前启用的模组。每行一个名称，最多 512 个。</p>
+      <textarea id="names" spellcheck="false" autocomplete="off" placeholder="在这里粘贴名称，或用下方按钮添加&#10;例如&#10;薄荷灯塔.jar&#10;雨巷邮筒.jar">${esc(raw)}</textarea>
+      <div class="row inputs">${btn('pick','选择模组文件','open') + btn('read','读入 TXT 清单','file')}</div>
+      <p class="hint small">模组文件仅读取名称。TXT 清单请用 UTF-8 编码。</p>
+      <label class="field" for="symptom">要排查的故障 <span>选填</span></label>
+      <input id="symptom" value="${esc(symptom)}" maxlength="160" placeholder="例如，进入地图后画面变白" autocomplete="off">
+      <button id="prepare" class="primary large">下一步，设置分组 ${icon('right')}</button>
+    </section>
+    <aside class="side">
+      <div class="demo">
+        <span class="eyebrow">新手演示</span>${$('art').innerHTML}
+        <h2>先试一次虚构故障</h2>
+        <p>8 个虚构模组，一张变白的地图。跟着模拟结果找出可疑组合，无需打开游戏。</p>
+        ${btn('demo','体验演示','play','light')}
+      </div>
+      <div class="safety">${icon('shield')}<div><strong>开始前先备份</strong>
+        <p>截屏留存原配置，在副本中测试。工具不上传、不移动文件，也不替你开关模组。</p></div></div>
+    </aside>
+  </div>`
+}
+function countLines() {
+  return raw.split(/\r\n?|\n/).filter(line=>line.trim()).length+' 行'
+}
+function prepare() {
+  const names = parseNames(raw)
+  const flat = units.flatMap(u=>u.names)
+  if (flat.length !== names.length || names.some((n,i)=>n!==flat[i])) {
+    units = names.map(name=>({names:[name],fixed:false}))
+  }
+  raw = names.join('\n')
+  stage = 'groups'
+  selected.clear()
+  query = ''
+  render()
+}
+function showGroupList() {
+  const items = units.map((u,i)=>{
+    if (!u.names.some(n=>n.toLowerCase().includes(query.toLowerCase()))) return ''
+    return `<label class="unit" for="unit${i}">
+      <input id="unit${i}" type="checkbox" data-index="${i}" ${selected.has(i)?'checked':''}>
+      <span>${u.names.map(n=>`<bdi>${esc(n)}</bdi>`).join('')}</span>
+      <span class="tag ${u.fixed?'purple':''}">${u.fixed?'固定':u.names.length>1?'组合':'待测'}</span></label>`
+  }).join('')
+  return items || '<p>没有匹配项，请换个名称或清空搜索。</p>'
+}
+function groups() {
+  const fixed = units.filter(u=>u.fixed).length
+  return `<div class="intro"><h1>哪些模组需要一起启用？</h1>
+    <p>如果没有已知依赖，可以直接开始。排查期间保持游戏版本、配置和测试步骤一致。</p></div>
+    <section class="card">
+      <div class="tips"><div><strong>${icon('pin')} 固定前置</strong><p>勾选每轮都必须启用的模组，点「固定所选」。</p></div>
+      <div><strong>${icon('group')} 手动组合</strong><p>把必须同时开关的模组勾在一起，点「组合所选」。</p></div></div>
+      <div class="row between"><h2>共 ${units.length} 个测试单元 · 已固定 ${fixed} 个</h2>
+        <input id="search" type="search" value="${esc(query)}" aria-label="搜索模组" placeholder="搜索模组"></div>
+      <div class="row toolbar">
+        ${btn('pin','固定所选','pin')+btn('join','组合所选','group')+btn('unpin','取消固定')+btn('split','拆开所选')}
+        ${btn('clearSelection','已选 0 项 · 清空','','link')}
+      </div>
+      <div id="units" tabindex="0" aria-label="分组清单">${showGroupList()}</div>
+      <p class="hint">工具不判断依赖。拿不准时先查看模组说明，确认后再测。</p>
+      <div class="row between actions">${btn('back','返回清单','back')+btn('start','开始排查','right','primary')}</div>
+    </section>`
+}
+function begin(data, saved=false) {
+  session = data
+  units = data.units
+  symptom = data.symptom
+  raw = units.flatMap(u=>u.names).join('\n')
+  state = review(session)
+  stage = state.next ? 'test' : 'end'
+  revisit = null
+  result = note = ''
+  dirty = !saved
+  render()
+}
+function demoSession() {
+  return start(demoNames.map((name,i)=>({names:[name],fixed:i===0})),demoSymptom,true)
+}
+function nextTrial() {
+  return revisit ? state.history[revisit-1] : state.next
+}
+
+function updateExpand() {
+  for (const list of document.querySelectorAll('.column ul')) {
+    list.nextElementSibling.hidden = !list.classList.contains('expanded') && list.scrollHeight <= list.clientHeight
+  }
+}
+window.addEventListener('resize',updateExpand)
+function column(id,title,names,glyph) {
+  const fixed = new Set(units.filter(u=>u.fixed).flatMap(u=>u.names))
+  return `<section class="column ${id}" id="${id}">
+    <div class="row between"><h2>${icon(glyph)}${title} · ${names.length} 个</h2>
+      ${names.length?btn('copy'+id,'复制','copy','link'):''}</div>
+    <ul tabindex="0" aria-label="${title}清单">${names.map(n=>`<li><bdi>${esc(n)}</bdi>${fixed.has(n)?'<span class="tag purple">固定</span>':''}</li>`).join('') || '<li>无</li>'}</ul>
+    <button class="expand" id="expand${id}" aria-expanded="false">展开全部</button>
+  </section>`
+}
+function workspace() {
+  const trial = nextTrial()
+  const last = state.history.at(-1)
+  let body
+  if (trial) {
+    const {keep,pause} = lists(session,trial.on)
+    const [title,help] = phases[trial.phase]
+    const demoReady = session.demo && JSON.stringify(units) === JSON.stringify(demoSession().units)
+    const needsHelp = last && ['blocked','unsure'].includes(last.result)
+    body = `<div class="intro"><h1>第 ${session.log.length+1} 轮 · ${revisit?'复测第 '+revisit+' 轮':title}</h1>
+      <p>${revisit?'复测不会覆盖旧结果。如果两次结果不一致，将暂停判断。':help}</p></div>
+      ${needsHelp ? `<p class="warning">上轮${outcome[last.result]}，没有缩小范围。请检查依赖与版本。若需要改动固定项或组合，先导出记录，再点「调整分组」。</p>` : ''}
+      <div class="card plan">
+        <div class="row between"><strong>${session.demo?'虚构演示 · 无需开游戏':'退出游戏后，在测试副本中按完整清单手动开关模组'}</strong>
+        ${revisit ? btn('cancelRevisit','取消复测','back','link') : ''}</div>
+        <div class="pair">${column('keep','保留',keep,'check')+column('pause','暂停',pause,'pause')}</div>
+        ${demoReady? `<div class="simulation"><span>按演示情境自动填入本轮结果，或在下方自己选择。</span>${btn('simulate','模拟本轮结果','play','primary')}</div>`:''}
+        <h2>这次测试怎么样？</h2>
+        <p class="hint">若原故障就是无法启动且报错相同，选「故障复现」。其他启动错误选「无法启动」。</p>
+        <div class="answers" role="group" aria-label="本轮结果">
+        ${Object.entries(outcome).map(([key,name],i)=>`<button id="${key}" aria-pressed="false">${icon(['cross','check','alert','info'][i])}${name}</button>`).join('')}</div>
+        <div class="row feedback">
+          <input id="note" maxlength="160" autocomplete="off" aria-label="本轮备注" placeholder="本轮备注（选填，避免填写私人信息）">
+          ${btn('submit','记录结果','right','primary')}
+        </div>
+      </div>`
+  } else body = summary()
+  const label = session.demo ? '<span class="tag purple">虚构演示</span>' : ''
+  return `<div class="row between context">
+      <div>${label} 排查目标 · <strong>${esc(symptom||'原先遇到的同一故障')}</strong></div>
+      <div class="row">${last ? btn('undo','退回上一轮','back','link'):''}${btn('edit','调整分组','group','link')}</div>
+    </div>${last ? `<p class="trail">上轮 · 第 ${last.round} 轮 · ${outcome[last.result]}${['blocked','unsure'].includes(last.result)?'（不作判断依据）':''}</p>` : ''}${body}${historyPanel()}`
+}
+function summary() {
+  const explanations = {
+    clean:['原故障没有复现','全部启用时运行正常，暂时无法定位。请核对版本、存档和触发步骤，再复测第 1 轮。'],
+    base:['基础环境也会复现','暂停所有待测项后仍有同一故障。先检查游戏本体、固定项、配置和存档，无法归因于某个待测项。'],
+    conflict:['测试结果存在矛盾',`第 ${state.conflict?.join(' 轮和第 ')} 轮不一致。可能是故障偶发、模组互相抵消或测试条件改变。暂停判断，请核对下方记录，退回有误的一轮，或另开排查。`],
+    limit:['已达到记录上限','请导出本次记录，缩小清单后另开排查。当前证据不足，不能下结论。'],
+    done:['找到 '+state.candidates.length+' 个候选','暂停这些候选后，其余模组合测正常。下方仅列出在当前固定项和环境下复现过的配置，不能认定唯一原因，也可能遗漏共享模组的其他冲突。']
+  }
+  const [title,help] = explanations[state.status]
+  return `<section id="summary" class="card">
+    <h1>${title}</h1><p>${help}</p>
+    ${state.status==='done' ? state.candidates.map((c,i)=>`<article>
+      <h2>候选 ${i+1} · ${c.on.length>1?'组合冲突待核实':units[c.on[0]].names.length>1?'手动组合待拆分':'单项待核实'}</h2>
+      ${c.on.map((id,j)=>`<div class="row between evidence"><strong>${units[id].names.map(esc).join(' ＋ ')}</strong><span>去掉这一项后正常 · 第 ${c.controls[j]} 轮</span></div>`).join('')}
+      <p>第 ${c.round} 轮，启用上述项目${units.some(u=>u.fixed)?'和固定项':''}时复现。</p>
+      ${c.on.some(id=>units[id].names.length>1)?'<p>手动组合中的模组始终一起开关，未拆测。请先核对依赖关系。</p>':''}
+      </article>`).join('') : ''}
+    ${state.status==='done'?'<p>建议在副本上分别复测候选与对应的正常配置，核查前置和版本。不要据此删除模组。</p>':''}
+    <p>测试结束后，点顶部「恢复原状」查看还原步骤。关闭前请导出记录。</p>
+    ${btn('saveEnd','导出排查记录','load','primary')}
+    </section>`
+}
+function historyPanel() {
+  const history = state.history
+  if (!history.length) return ''
+  const recent = history.slice(-25).reverse()
+  return `<section class="card history"><h2>测试记录 · ${history.length} 轮</h2>
+    <p class="hint">展开可对照清单、复测或更正。导出的记录包含名称、分组、描述和备注，请妥善保管。</p>
+    <div id="rows">${recent.map(historyRow).join('')}</div>
+    ${history.length>25?btn('more','查看更早记录','','link'):''}
+    </section>`
+}
+function historyRow(row) {
+  return `<details><summary id="row${row.round}" data-row="${row.round}">第 ${row.round} 轮 · ${row.revisit?'复测第 '+row.revisit+' 轮':phases[row.phase][0]} <strong>${outcome[row.result]}</strong></summary></details>`
+}
+function detail(row) {
+  const {keep,pause} = lists(session,row.on)
+  return `<div class="detail">
+    ${row.note?`<p>备注 · ${esc(row.note)}</p>`:''}
+    <p>保留 · ${keep.map(esc).join('、')||'无'}</p><p>暂停 · ${pause.map(esc).join('、')||'无'}</p>
+    <div class="row">${!state.conflict && session.log.length<maxRounds?btn('revisit'+row.round,'复测这轮','history'):''}
+    ${btn('rewind'+row.round,'退回这轮','back')}</div></div>`
+}
+
+function undo(round) {
+  modal('退回第 '+round+' 轮？','<p>将撤回这一轮及之后的反馈。需要保留时，请先取消并导出记录。游戏中的开关不会改变。</p>',()=>{
+    const entry = state.history[round-1]
+    begin(rewind(session,round))
+    if (entry.revisit) openRetry(entry.revisit)
+    if ($('note')) $('note').value = note = entry.note
+  },'退回更正')
+}
+function openRetry(round) {
+  revisit = round
+  stage = 'test'
+  result = note = ''
+  render()
+}
+function save() {
+  const file = new Blob([JSON.stringify(session,null,2)],{type:'application/json'})
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(file)
+  a.download = 'LXModSplit-'+(session.demo?'demo-':'')+new Date().toISOString().replace(/[:.]/g,'-')+'.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  dirty = false
+  notify('已请求下载 JSON 记录，请在浏览器下载列表中核对。记录包含名称、分组、描述和已提交的备注。',false)
+}
+async function copy(which) {
+  const text = lists(session,nextTrial().on)[which].join('\n')
+  try {
+    await navigator.clipboard.writeText(text)
+    notify('已复制'+(which==='keep'?'保留':'暂停')+'清单。',false)
+  } catch {
+    modal('请手动复制',`<textarea id="manual" readonly aria-label="复制清单">${esc(text)}</textarea>`)
+    $('manual').select()
+  }
+}
+
+function submit(answer) {
+  if (!answer) return notify('请先选择一项测试结果。')
+  begin(record(session,answer,note,revisit??undefined))
+}
+function act(id) {
+  if (Object.hasOwn(outcome,id)) {
+    result = id
+    for (const b of document.querySelectorAll('.answers button')) b.setAttribute('aria-pressed',String(b.id===id))
+    notify('')
+    return
+  }
+  if (['pin','unpin','join','split','clearSelection'].includes(id)) {
+    const pos = $('units').scrollTop
+    if (id!=='clearSelection') units = regroup(units,[...selected],id)
+    selected.clear()
+    dirty = true
+    render()
+    $('units').scrollTop = pos
+    $(id).focus()
+    return
+  }
+  if (/^revisit\d+$/.test(id)) return openRetry(Number(id.slice(7)))
+  if (/^rewind\d+$/.test(id)) return undo(Number(id.slice(6)))
+  switch (id) {
+    case 'load': $('import').click(); break
+    case 'pick': $('files').click(); break
+    case 'read': $('txt').click(); break
+    case 'restoreHelp': restoreHelp(); break
+    case 'license': modal('LXModSplit · MIT',$('terms').innerHTML); break
+    case 'cancel': $('modal').close(); break
+    case 'accept': $('modal').close(); menuAction(); break
+    case 'quickDemo': case 'demo': confirmReplace('切换到虚构演示？',()=>begin(demoSession())); break
+    case 'prepare': prepare(); break
+    case 'back':
+      raw = units.flatMap(u=>u.names).join('\n')
+      stage = 'home'
+      render()
+      notify('修改名称或顺序后，需要重新设置固定项和组合。',false)
+      break
+    case 'start': begin(start(units,symptom)); break
+    case 'simulate': {
+      const on = nextTrial().on
+      submit(on.includes(2) && on.includes(5) ? 'fail' : 'ok')
+      break
+    }
+    case 'submit': submit(result); break
+    case 'undo': undo(session.log.length); break
+    case 'saveEnd': case 'save': save(); break
+    case 'copykeep': case 'copypause': copy(id.slice(4)); break
+    case 'expandkeep': case 'expandpause': {
+      const b = $(id)
+      const expanded = b.previousElementSibling.classList.toggle('expanded')
+      b.setAttribute('aria-expanded',String(expanded))
+      b.textContent = expanded ? '收起清单' : '展开全部'
+      break
+    }
+    case 'cancelRevisit': begin(session,!dirty); break
+    case 'more': {
+      const first = Number($('rows').lastElementChild.firstElementChild.dataset.row)
+      const earlier = state.history.slice(Math.max(0,first-26),first-1).reverse()
+      $('rows').insertAdjacentHTML('beforeend',earlier.map(historyRow).join(''))
+      $('row'+(first-1)).focus()
+      if (first<=26) $('more').remove()
+      break
+    }
+    case 'edit':
+      modal('回到分组设置？','<p>保留名称和分组，清空测试结果，重新从全部启用开始。请先导出需要保留的记录。演示清单将转为手动排查。</p>',()=>{
+        stage = 'groups'
+        state = session = revisit = null
+        selected.clear()
+        query = ''
+        dirty = true
+        render()
+      },'重新分组')
+      break
+    case 'new': confirmReplace('开始新的排查？',()=>{
+      session = state = revisit = null
+      units = []
+      raw = symptom = ''
+      dirty = false
+      stage = 'home'
+      render()
+    }); break
+  }
+}
+
+document.addEventListener('click',event=>{
+  const b = event.target.closest('button')
+  if (b) {
+    try { act(b.id) } catch (e) { notify(e.message) }
+  }
+  const row = event.target.closest('summary[data-row]')
+  if (row && !row.nextElementSibling) row.insertAdjacentHTML('afterend',detail(state.history[Number(row.dataset.row)-1]))
+})
+document.addEventListener('input',e=>{
+  const t = e.target
+  switch (t.id) {
+    case 'names': raw = t.value; $('count').textContent = countLines(); dirty = true; change++; break
+    case 'symptom': symptom = t.value; dirty = true; change++; break
+    case 'note': note = t.value; dirty = true; break
+    case 'search':
+      query = t.value
+      $('units').innerHTML = showGroupList()
+      break
+  }
+  if (t.dataset.index !== undefined) {
+    const index = Number(t.dataset.index)
+    if (t.checked) selected.add(index)
+    else selected.delete(index)
+    $('clearSelection').textContent='已选 '+selected.size+' 项 · 清空'
+  }
+})
+document.addEventListener('change',async e=>{
+  const t = e.target
+  if (t.type!=='file' || !t.files.length) return
+  const files = [...t.files]
+  t.value = ''
+  const first = files[0], revision = change
+  try {
+    let value
+    if (t.id==='files') {
+      requireValue(files.length<=512,'最多选择 512 个文件。')
+      value = checkNames(files.map(f=>f.name)).join('\n')
+    } else {
+      const isRecord = t.id==='import'
+      requireValue(isRecord ? /\.json$/i.test(first.name) : /\.txt$/i.test(first.name),
+        isRecord?'请选择导出的 JSON 记录。':'请选择 UTF-8 编码的 TXT 清单。')
+      requireValue(first.size <= (isRecord?4194304:524288),'文件过大，请核对选择的文件。')
+      value = await first.text()
+      requireValue(revision===change,'页面内容已变动，请重新选择文件。')
+      if (isRecord) {
+        const data = restore(value)
+        confirmReplace('导入这份记录？',()=>begin(data,true))
+        return
+      }
+      requireValue(value.trim() && !/[\u0000\ufffd]/.test(value),'清单为空或无法读取，请使用 UTF-8 编码的 TXT 文件。')
+    }
+    raw = [raw,value].filter(Boolean).join('\n')
+    $('names').value = raw
+    $('count').textContent = countLines()
+    dirty = true
+    change++
+    notify('')
+  } catch (e) {
+    notify(e instanceof DOMException ? '无法读取文件，请核对文件是否可用后重试。' : e.message)
+  }
+})
+window.addEventListener('beforeunload',e=>{
+  if (dirty && !session?.demo) { e.preventDefault(); e.returnValue = true }
+})
+render()
+
+})();</script>
+</body>
+</html>
