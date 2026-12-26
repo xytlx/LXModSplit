@@ -3,7 +3,8 @@ import {createHash} from 'node:crypto'
 
 const read = f => readFileSync(new URL(f,import.meta.url),'utf8').replace(/\r\n/g,'\n')
 const digest = text => createHash('sha256').update(text).digest('base64')
-const script = "(() => {\n'use strict'\n" + read('src/core.mjs').replace(/^export /gm,'')
+const script = "(() => {\n'use strict'\n" + read('src/locale.js').replace(/^export /gm,'') +
+  '\n' + read('src/core.mjs').replace(/^import .*$/gm,'').replace(/^export /gm,'')
   + '\n' + read('src/app.js') + '\n})();'
 const css = read('src/app.css')
 const assets = {

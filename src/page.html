@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-{{jsHash}}'; style-src 'sha256-{{cssHash}}'; img-src data:">
@@ -8,11 +8,11 @@
 <link rel="icon" href="{{logo}}">
 <style>{{css}}</style>
 </head>
-<body>
+<body data-workspace="LXModSplit">
 <a class="skip" href="#main">跳到主要内容</a>
 <header><div class="wrap row between">
   <div class="row brand"><img src="{{logo}}" width="38" height="38" alt="">LXModSplit<span class="offline">本地离线</span></div>
-  <nav id="menu" class="row" aria-label="清单和记录"></nav>
+  <div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div><nav id="menu" class="row" aria-label="清单和记录"></nav>
 </div></header>
 <div class="wrap">
   <div id="message" role="alert" tabindex="-1" hidden></div>

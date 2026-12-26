@@ -22,7 +22,7 @@ async function main(){
     const el = id=>page.locator('#'+id)
     const click = id=>el(id).click()
     const content = async id=>el(id).innerText()
-    const resize = width=>page.setViewportSize({width,height:width===812?375:850})
+    const resize = width=>page.setViewportSize({width,height:width===812?620:850})
     async function layout(name) {
       const extra=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
       assert.ok(extra<=1,name+' overflow '+extra)
@@ -30,14 +30,16 @@ async function main(){
     }
     const answer=async (result)=>{await click(result); await click('submit')}
     await page.goto(pathToFileURL(file).href)
-    for(const w of [320,375,768,812,1024,1440]){
+    assert.equal(await page.locator('html').getAttribute('lang'),'en')
+    await page.click('#zh')
+    for(const w of [960,1130,768,812,1024,1440]){
       await resize(w)
       await layout('start'+w)
     }
     await page.setViewportSize({width:1366,height:768})
     const primary=await el('prepare').boundingBox()
     assert.ok(primary.y+primary.height<=768,'primary action should fit a laptop screen')
-    await resize(375)
+    await resize(960)
     const shortcut=await page.getByRole('button',{name:/演示/}).first().boundingBox()
     assert.ok(shortcut && shortcut.y<670,'demo should be reachable on a small first screen')
     await resize(1440)
@@ -62,7 +64,7 @@ async function main(){
     await page.keyboard.press('Escape')
     await click('new')
     await click('accept')
-    await resize(375)
+    await resize(960)
     await click('prepare')
     assert.match(await content('message'),/添加/)
     await el('txt').setInputFiles(sample('bad.txt',Buffer.from([255,254,254])))
@@ -84,7 +86,7 @@ async function main(){
     await el('unit1').check()
     await el('unit2').check()
     await click('join')
-    await layout('group375')
+    await layout('group960')
     await click('start')
     assert.match(await content('keep'),/根.jar/)
     await answer('fail')
@@ -97,7 +99,7 @@ async function main(){
     await el('note').fill('缺少前置')
     await answer('blocked')
     assert.match(await content('main'),/依赖/)
-    await layout('blocked375')
+    await layout('blocked960')
     await click('undo')
     await click('accept')
     assert.match(await content('main'),/第 3 轮/)
@@ -126,7 +128,7 @@ async function main(){
     await click('revisit3')
     await answer('fail')
     assert.match(await content('summary'),/矛盾|不一致/)
-    await layout('conflict375')
+    await layout('conflict960')
     await click('edit')
     await click('accept')
     assert.equal(await el('unit3').count(),1)
@@ -172,7 +174,7 @@ async function main(){
     assert.match(await content('summary'),/未拆测/)
     assert.match(await content('summary'),/风.jar.*雨/)
     assert.deepEqual(failures,[])
-    console.log('PASS offline Edge',browser.version(), 'demo, mobile grouping, error recovery, download, import, conflict, injection, layouts, zero external requests')
+    console.log('PASS offline Edge',browser.version(), 'demo, desktop grouping, error recovery, download, import, conflict, injection, layouts, zero external requests')
   } finally {
     await browser.close()
   }

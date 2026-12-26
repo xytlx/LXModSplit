@@ -1,27 +1,15 @@
-# 素材与权利说明
+# Rights and credits
 
-## 项目范围
+LXModSplit · 0.2.0
 
-LXModSplit 0.1.0 是独立的通用离线清单工具，作者标识为 xytlx。项目名称用于标识本工具，与游戏厂商、启动器、平台或模组作者没有隶属或背书关系。
+The original application code, new interface artwork and documentation are distributed under the [MIT license](LICENSE). Retain the copyright and license terms with copies. The original project notice is preserved.
 
-[公开需求讨论](https://github.com/PrismLauncher/PrismLauncher/issues/1924) 仅用于了解玩家分组排查需求。没有复制讨论原文、用户资料、代码、界面、图标或截图。
+Copyright (c) 2026 xytlx
 
-## 随附内容
+The interface uses system fonts. Screenshots show the application with demonstration data. Browser engines and test tools are not included. Names of other projects and file formats identify compatibility only. This independent utility is not endorsed by their owners.
 
-| 文件 | 依据与用途 |
-| --- | --- |
-| src/core.mjs、src/app.js、src/app.css、src/page.html | 为本项目独立编写的分组算法、记录格式、界面和中文文案 |
-| icon.svg、src/split.svg 及页面内线条图标 | 本项目自行用 SVG 几何图形绘制，无外链素材 |
-| 演示与测试 | 自拟虚构名称、故障和测试数据，无玩家实录或真实模组文件 |
-| build.mjs、tests、项目文档和配置 | 项目自编构建、测试及说明 |
-| LXModSplit.html | 仅嵌入上述应用源码、矢量图形和完整 MIT 许可 |
+All test lists are synthetic. Users run their own tests separately. No game content, launcher, mod, translation or publisher artwork is distributed.
 
-原创内容按 [MIT 许可](LICENSE) 提供，复制或再分发时保留版权和许可声明。[许可文本参考](https://opensource.org/license/mit)。
+Use only files and data you are permitted to process. This license does not cover third-party names, user content or separately licensed components. See the [previous attribution record](RIGHTS.zh-CN.md).
 
-页面使用浏览器原生能力与系统字体，未嵌入第三方库、字体文件、运行库、游戏资产、模组、翻译、补丁或安装程序。Node.js 与 Git 用于构建和归档，Playwright 与 Edge 仅用于可选测试，均不随包分发。
-
-## 输入和边界
-
-玩家自行选择和操作有权使用的本地配置。程序不读取模组内容，不启动、注入、扫描、移动或改写游戏文件。仅在用户另选 TXT 或 JSON 时读取清单或记录内容。无遥测、远端资源或上传接口。用户输入、剪贴板和导出记录由使用者控制，项目许可不授予外部素材权利。
-
-立项名称初筛未发现明确混淆证据，商标数据库访问和逐类核验有限。该说明记录本版本内容与来源，不保证商标可注册或已取得第三方授权。
+Please report a rights concern in the [issue tracker](https://github.com/xytlx/LXModSplit/issues) with a public reference, release and filename. Do not attach restricted material.

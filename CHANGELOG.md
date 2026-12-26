@@ -1,4 +1,14 @@
-# 版本记录
+# Release history
+
+## 0.2.0 · 2026-12-26
+
+- A new desktop layout for LXModSplit with clear actions, keyboard focus and support for both English and Simplified Chinese.
+- English on first launch, with a local preference where available.
+- Updated packaging, verification instructions and demonstration screenshots.
+
+## Earlier releases
+
+### 版本记录
 
 ## 0.1.0 · 2026-12-22
 

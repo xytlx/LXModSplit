@@ -1,39 +1,40 @@
+import {lx} from './locale.js';
 const maxRounds = 2048
 const invalidChar = /[\u0000-\u001f\u007f-\u009f\u200b\u200e\u200f\u2028-\u202e\u2066-\u2069\ufffd]/
-const invalid = '记录内容有误，请选择由本工具导出的完整 JSON 文件。'
+const invalid = () => lx("Invalid record. Select the complete JSON file exported by this tool.","记录内容有误，请选择由本工具导出的完整 JSON 文件。")
 
-function requireValue(ok, message = invalid) {
+function requireValue(ok, message = invalid()) {
   if (!ok) throw new Error(message)
 }
 
 function checkNames(names) {
-  requireValue(names.length, '请先添加模组名称，每行一个。')
-  requireValue(names.length <= 512, '最多添加 512 个模组，请缩小清单。')
+  requireValue(names.length, lx("Enter one mod name per line.","请先添加模组名称，每行一个。"))
+  requireValue(names.length <= 512, lx("Use up to 512 mods. Shorten the list.","最多添加 512 个模组，请缩小清单。"))
   const seen = new Set()
   for (const name of names) {
-    requireValue(typeof name === 'string' && name.length <= 260, '单个名称最多 260 个字符，请缩短后重试。')
+    requireValue(typeof name === 'string' && name.length <= 260, lx("Limit each name to 260 characters.","单个名称最多 260 个字符，请缩短后重试。"))
     requireValue(/[^\p{Cf}\p{Z}\p{Mn}]/u.test(name) && name === name.trim() && !/[\\/]/.test(name) && !invalidChar.test(name)
-      && name !== '.' && name !== '..' && name.isWellFormed(), '请检查空名称、路径或隐藏字符，每行填写一个有效名称。')
+      && name !== '.' && name !== '..' && name.isWellFormed(), lx("Check for empty names, paths or invisible characters. Enter one name per line.","请检查空名称、路径或隐藏字符，每行填写一个有效名称。"))
     const key = name.normalize('NFC').toLowerCase()
-    requireValue(!seen.has(key), '名称重复「' + name + '」。请删除重复行或添加区分文字，大小写不作区分。')
+    requireValue(!seen.has(key), lx("Duplicate name “","名称重复「") + name + lx("”. Remove the duplicate or distinguish the two names. Letter case is ignored.","」。请删除重复行或添加区分文字，大小写不作区分。"))
     seen.add(key)
   }
   return names
 }
 
 export function parseNames(text) {
-  requireValue(typeof text === 'string' && text.length <= 524288, '清单过大，请缩短后重试。')
+  requireValue(typeof text === 'string' && text.length <= 524288, lx("List too large. Shorten it and retry.","清单过大，请缩短后重试。"))
   const lines = text.split(/\r\n?|\n/).map(s => s.trim()).filter(Boolean)
   return checkNames(lines.map(line => line.replace(/^"(.*)"$/, '$1').split(/[\\/]/).pop().trim()))
 }
 
 export function regroup(units, indices, action) {
   const selected = new Set(indices)
-  requireValue(selected.size && indices.every(i => Number.isInteger(i) && units[i]), '请先勾选要操作的项目。')
+  requireValue(selected.size && indices.every(i => Number.isInteger(i) && units[i]), lx("Select at least one item.","请先勾选要操作的项目。"))
   const group = units.filter((_,i) => selected.has(i))
   if (action === 'join') {
-    requireValue(group.length >= 2, '请至少勾选两项再组合。')
-    requireValue(group.every(u => u.fixed === group[0].fixed), '固定项和待测项不能直接组合，请先统一固定状态。')
+    requireValue(group.length >= 2, lx("Select at least two items to group.","请至少勾选两项再组合。"))
+    requireValue(group.every(u => u.fixed === group[0].fixed), lx("Pinned and unpinned items cannot be combined. Match their pin states first.","固定项和待测项不能直接组合，请先统一固定状态。"))
   }
   return units.flatMap((u,i) => {
     if (!selected.has(i)) return [u]
@@ -55,8 +56,8 @@ export function start(units, symptom = '', demo = false) {
     return {names:[...unit.names], fixed:unit.fixed}
   })
   checkNames(clean.flatMap(u => u.names))
-  requireValue(clean.some(u => !u.fixed), '全部已固定，请至少取消一项固定，留下可测试的模组。')
-  requireValue(validText(symptom), '故障描述最多 160 字，请去掉隐藏字符。')
+  requireValue(clean.some(u => !u.fixed), lx("All items are pinned. Unpin at least one for testing.","全部已固定，请至少取消一项固定，留下可测试的模组。"))
+  requireValue(validText(symptom), lx("Limit the problem description to 160 characters. Remove invisible characters.","故障描述最多 160 字，请去掉隐藏字符。"))
   return {format:'LXModSplit', version:1, demo, symptom, units:clean, log:[]}
 }
 // Only variable unit indexes enter the search. Fixed units are always kept.
@@ -176,7 +177,7 @@ export function review(session) {
 }
 
 export function record(session,result,note = '',revisit) {
-  requireValue(validText(note), '备注最多 160 字，请去掉隐藏字符。')
+  requireValue(validText(note), lx("Limit each note to 160 characters. Remove invisible characters.","备注最多 160 字，请去掉隐藏字符。"))
   const event = revisit === undefined ? {result,note} : {result,note,revisit}
   const pending = {...session,log:[...session.log,event]}
   review(pending)
@@ -191,7 +192,7 @@ export function rewind(session,round) {
 export function restore(text) {
   requireValue(typeof text === 'string' && text.length <= 4194304)
   let data
-  try { data = JSON.parse(text) } catch { throw new Error(invalid) }
+  try { data = JSON.parse(text) } catch { throw new Error(invalid()) }
   fields(data,['format','version','demo','symptom','units','log'])
   requireValue(data.format === 'LXModSplit' && data.version === 1 && typeof data.demo === 'boolean'
     && validText(data.symptom) && Array.isArray(data.units))
