@@ -1,5 +1,8 @@
 # LXModSplit
 
+**0.2.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Plan manual mod tests in groups without moving game files or launching games.
 
 [**Download LXModSplit.html**](https://github.com/xytlx/LXModSplit/releases/latest/download/LXModSplit.html) · [All downloads](https://github.com/xytlx/LXModSplit/releases/latest) · [Chinese guide](README.zh-CN.md)

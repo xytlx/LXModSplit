@@ -1,8 +1,11 @@
 # LXModSplit · 模组故障分组排查助手
 
+**0.2.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 新版首次启动显示英文。选择「简体中文」即可切换，重新打开时会尝试沿用上次的选择。
 
-[English](README.md) · [下载 0.2.0](https://github.com/xytlx/LXModSplit/releases/tag/v0.2.0) · [验证记录](docs/verification.md)
+[English](README.md) · [下载 0.2.1](https://github.com/xytlx/LXModSplit/releases/tag/v0.2.1) · [验证记录](docs/verification.md)
 
 面向玩家的模组故障分组排查助手。只需 **LXModSplit.html**。将文件保存在电脑上，双击用新版 Edge 或 Chrome 打开，无需安装、账号或网络。若打开后只看到代码，请右键选择「打开方式」并选浏览器。
 

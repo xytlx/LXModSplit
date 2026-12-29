@@ -1,3 +1,4 @@
+import addFinder from './workspace.cjs';
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 
@@ -15,9 +16,10 @@ const assets = {
   version:JSON.parse(read('package.json')).version,
   illustration:read('src/split.svg')
 }
-const page = read('src/page.html').replace(/\{\{(\w+)\}\}/g,(_,key) => {
+let page= read('src/page.html').replace(/\{\{(\w+)\}\}/g,(_,key) => {
   if (!Object.hasOwn(assets,key)) throw new Error('Unknown asset ' + key)
   return assets[key]
 })
+page = addFinder(page);
 if (process.argv.includes('--stdout')) process.stdout.write(page)
 else writeFileSync(new URL('LXModSplit.html',import.meta.url),page)

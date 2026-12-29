@@ -12,7 +12,7 @@
       <path d="m1 18 33 18 33-18M34 36v37" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/>
     </g>
     <linearGradient id="rail">
-      <stop stop-color="#5af1ce"/><stop offset=".5" stop-color="#ebeaff"/><stop offset="1" stop-color="#ffca82"/>
+      <stop stop-color="#5af1ce"/><stop offset=".5" stop-color="#ebeaff"/><stop offset="1" stop-color="#c1d3f9"/>
     </linearGradient>
   </defs>
   <rect width="340" height="210" fill="url(#dots)"/>
@@ -24,12 +24,12 @@
   <path d="M83 120 170 75 257 120M170 75V45" fill="none" stroke="url(#rail)" stroke-width="4" stroke-linejoin="round"/>
   <g fill="#153e36" stroke-width="1.6">
     <path d="m35 148 48-26 48 26-48 26Z" stroke="#59e6cb"/>
-    <path d="m209 148 48-26 48 26-48 26Z" stroke="#ffc374"/>
+    <path d="m209 148 48-26 48 26-48 26Z" stroke="#b9cff9"/>
     <path d="m123 67 47-25 47 25-47 25Z" stroke="#adcfc4"/>
   </g>
-  <use href="#block" x="136" y="3" color="#fafff6"/>
+  <use href="#block" x="136" y="3" color="#fdfefe"/>
   <use href="#block" x="49" y="84" color="#74f6d7"/>
-  <use href="#block" x="223" y="84" color="#ffd38c"/>
+  <use href="#block" x="223" y="84" color="#cbdbfa"/>
   <path d="m57 122 8 12 10-11M240 125v11m-8-15v11" fill="none" stroke="#143730" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <g fill="none" stroke="#fff" stroke-width="1.7"><circle cx="170" cy="132" r="8"/><path d="m176 138 8 8"/></g>
 </svg>

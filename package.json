@@ -1,6 +1,6 @@
 {
   "name": "lxmodsplit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "private": true,
   "description": "Plan manual mod tests in groups without moving game files or launching games.",

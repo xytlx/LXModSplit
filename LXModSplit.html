@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-ylJ3aByLlotZRDwNfEZWc+Jiw5Fs8heevjd65d1RO+I='; style-src 'sha256-jANXktfBmyQtZY4hIXeatlDfRvWTJeNdxzhAB2P1n8A='; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-ylJ3aByLlotZRDwNfEZWc+Jiw5Fs8heevjd65d1RO+I=' 'sha256-QJ4JCc0dG5TESQrGHmW0mIwvRJ70x8dfU6APNFRlg/s='; style-src 'sha256-c10mRA+rBo3nYub/8G18ETH9SFW135j6pYADv8zb4Xg=' 'sha256-wTghMXJYE/J3tM4uw5O+wmnrVa+37/CAnfKk6U7AOTU='; img-src data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LXModSplit · 模组故障分组排查助手</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImluayIgeDI9Ii44IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMxNjczNWQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMTNhMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMzAiIGZpbGw9InVybCgjaW5rKSIvPgogIDxwYXRoIGQ9Ik02NCA0NHYxMk0zNCA3NlY1OWg2MHYxNyIgc3Ryb2tlPSIjYjVlZmUxIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJtNjQgMTAgMjQgMTItMjQgMTItMjQtMTJ6Ii8+CiAgPHBhdGggZmlsbD0iI2QxZDJmZiIgZD0ibTQwIDI2IDIyIDExdjE2TDQwIDQyeiIvPgogIDxwYXRoIGZpbGw9IiNhY2FhZmYiIGQ9Ik04OCAyNiA2NiAzN3YxNmwyMi0xMXoiLz4KICA8cGF0aCBmaWxsPSIjOTVmZmUwIiBkPSJtMzQgNjggMjMgMTItMjMgMTItMjMtMTJ6Ii8+CiAgPHBhdGggZmlsbD0iIzRlZTVjNiIgZD0ibTExIDg0IDIxIDExdjIybC0yMS0xMXoiLz4KICA8cGF0aCBmaWxsPSIjMjBiNWFkIiBkPSJNNTcgODQgMzYgOTV2MjJsMjEtMTF6Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZTNhYiIgZD0ibTk0IDY4IDIzIDEyLTIzIDEyLTIzLTEyeiIvPgogIDxwYXRoIGZpbGw9IiNmZmJlNjgiIGQ9Im03MSA4NCAyMSAxMXYyMmwtMjEtMTF6Ii8+CiAgPHBhdGggZmlsbD0iI2Y1OGE1MyIgZD0iTTExNyA4NCA5NiA5NXYyMmwyMS0xMXoiLz4KPC9zdmc+Cg==">
@@ -10,7 +10,7 @@
   color-scheme:light;
   --fg:#191c38; --muted:#59647e; --paper:#fff; --bg:#f5f6fc;
   --line:#dce0ed; --action:#5046d8; --hover:#3d33bb; --soft:#efefff;
-  --green:#076752; --mint:#e0f8ef; --orange:#904809; --amber:#fff2dc;
+  --green:#076752; --mint:#e0f8ef; --orange:#1352ce; --amber:#eff4fd;
   --radius:20px;
   font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
   color:var(--fg); background:var(--bg); line-height:1.6;
@@ -208,7 +208,7 @@ pre {white-space:pre-wrap; font-size:.85rem; margin:16px 0}
 @media(forced-colors:active){.lx-languages button:is(#en,#zh)[aria-pressed=true]{border-color:ButtonText;text-decoration:underline}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-:root{--fg:#1a342f;--muted:#4e645e;--bg:#f3f6f2;--line:#d6e3de;--action:#106451;--hover:#09463d;--soft:#e0f3ea;--green:#146253;--mint:#ddf4e9;--orange:#884512;--amber:#fff1d7;--radius:16px;--langBg:#e7f0ec;--langActive:#0e5147;--langLine:#dbe8e2;--langText:#415c53}
+:root{--fg:#1a342f;--muted:#4e645e;--bg:#f4f6f7;--line:#d6e3de;--action:#106451;--hover:#09463d;--soft:#e0f3ea;--green:#146253;--mint:#ddf4e9;--orange:#1950bd;--amber:#edf2fd;--radius:16px;--langBg:#e7f0ec;--langActive:#0e5147;--langLine:#dbe8e2;--langText:#415c53}
 body{background:radial-gradient(ellipse at 25% 0%,#e4f0e9 0,transparent 48%),var(--bg);min-height:100vh}
 .wrap{max-width:1180px}
 header .wrap{gap:18px}
@@ -227,10 +227,10 @@ h1{letter-spacing:-.03em}
 .demo>svg{width:min(100%,245px)}
 .demo h2{letter-spacing:-.02em}
 .eyebrow{color:#d8ffea;border-color:#83cdb75c}
-.demo #demo{background:#ffd795;color:#4b2d08;border-color:transparent}
-.demo #demo:hover{background:#ffe7b7}
-.safety{background:#fbf1db;border-color:#e9dcbf}
-.safety p,.safety svg{color:#675630}
+.demo #demo{background:#cfdefb;color:#0c2f74;border-color:transparent}
+.demo #demo:hover{background:#bbf3f9}
+.safety{background:#d7f8fb;border-color:#bce4e8}
+.safety p,.safety svg{color:#2f6064}
 input:not([type=checkbox]),textarea{background:#fbfdfb;border-color:#b0c6bc}
 input::placeholder,textarea::placeholder{color:#60716a}
 #names{min-height:166px}
@@ -238,10 +238,10 @@ input::placeholder,textarea::placeholder{color:#60716a}
 .column .expand,.detail,article,.tips{background:#f1f7f3}
 .tag{background:#edf3ee}
 .purple{background:#e2efe8}
-.simulation{background:#fff5df;color:#674011}
+.simulation{background:#e4fafc;color:#194498}
 .keep,.pause{border-radius:13px}
 .keep{box-shadow:inset 0 3px 0 #43a98b}
-.pause{box-shadow:inset 0 3px 0 #ecab48}
+.pause{box-shadow:inset 0 3px 0 #99b7f4}
 .answers button[aria-pressed=true]{color:#fff;background:#136650;border-color:#136650}
 @media(max-width:1180px){header .brand .offline{display:none}nav.row button{padding-inline:8px}header .wrap{gap:9px}}
 @media(max-width:935px){header nav.row{width:100%;justify-content:flex-end}.steps{margin:20px auto}.steps li{gap:6px}.steps li:not(:last-child):after{margin-inline:9px}.intro h1{font-size:1.6rem}}
@@ -261,7 +261,7 @@ input::placeholder,textarea::placeholder{color:#60716a}
   </main>
   <footer class="row between">
     <span>清单仅留在当前页面，关闭或刷新前请导出记录。</span>
-    <div class="row"><span>v0.2.0</span><button id="license" class="link">MIT 许可</button></div>
+    <div class="row"><span>v0.2.1</span><button id="license" class="link">MIT 许可</button></div>
   </footer>
 </div>
 <input type="file" id="import" accept=".json" hidden>
@@ -282,7 +282,7 @@ input::placeholder,textarea::placeholder{color:#60716a}
       <path d="m1 18 33 18 33-18M34 36v37" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/>
     </g>
     <linearGradient id="rail">
-      <stop stop-color="#5af1ce"/><stop offset=".5" stop-color="#ebeaff"/><stop offset="1" stop-color="#ffca82"/>
+      <stop stop-color="#5af1ce"/><stop offset=".5" stop-color="#ebeaff"/><stop offset="1" stop-color="#c1d3f9"/>
     </linearGradient>
   </defs>
   <rect width="340" height="210" fill="url(#dots)"/>
@@ -294,12 +294,12 @@ input::placeholder,textarea::placeholder{color:#60716a}
   <path d="M83 120 170 75 257 120M170 75V45" fill="none" stroke="url(#rail)" stroke-width="4" stroke-linejoin="round"/>
   <g fill="#153e36" stroke-width="1.6">
     <path d="m35 148 48-26 48 26-48 26Z" stroke="#59e6cb"/>
-    <path d="m209 148 48-26 48 26-48 26Z" stroke="#ffc374"/>
+    <path d="m209 148 48-26 48 26-48 26Z" stroke="#b9cff9"/>
     <path d="m123 67 47-25 47 25-47 25Z" stroke="#adcfc4"/>
   </g>
-  <use href="#block" x="136" y="3" color="#fafff6"/>
+  <use href="#block" x="136" y="3" color="#fdfefe"/>
   <use href="#block" x="49" y="84" color="#74f6d7"/>
-  <use href="#block" x="223" y="84" color="#ffd38c"/>
+  <use href="#block" x="223" y="84" color="#cbdbfa"/>
   <path d="m57 122 8 12 10-11M240 125v11m-8-15v11" fill="none" stroke="#143730" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <g fill="none" stroke="#fff" stroke-width="1.7"><circle cx="170" cy="132" r="8"/><path d="m176 138 8 8"/></g>
 </svg>
@@ -1037,6 +1037,110 @@ lxInstall(()=>{
 })
 render()
 
+})();</script>
+<style>
+:where(a,button,input,select,textarea,summary,[tabindex],[contenteditable]):focus-visible{
+ outline:3px solid #2256ca!important;outline-offset:2px!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #fff!important
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::after,*::before{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+dialog[data-lx-find][open]{display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(440px,90vw)!important;height:fit-content!important;max-height:88vh!important;box-sizing:border-box!important;padding:22px!important;border:1px solid #aac4ee!important;border-radius:18px!important;background:#fff!important;color:#142849!important;box-shadow:0 18px 68px #09163240!important;text-align:left!important;font:16px/1.5 system-ui,sans-serif!important;overflow:auto!important}
+dialog[data-lx-find]::backdrop{background:#07172b80!important}
+dialog[data-lx-find] strong{font-size:19px;color:#142849!important}
+dialog[data-lx-find] :is(input,button,small,div){position:static!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;letter-spacing:normal!important;text-transform:none!important;font:15px/1.4 system-ui,sans-serif!important;text-align:left!important;color:#142849!important}
+dialog[data-lx-find] input,dialog[data-lx-find] button{height:auto!important;background:#f1f6fd!important;margin:0!important;padding:8px 12px!important;min-height:36px!important;border-radius:8px!important;border:1px solid transparent!important;white-space:normal!important;overflow-wrap:anywhere!important;cursor:pointer!important}
+dialog[data-lx-find]>button{float:right!important;width:auto!important}
+dialog[data-lx-find] input{display:block!important;width:100%!important;margin:18px 0 10px!important;border-color:#6982ad!important;background:#fff!important;cursor:text!important}
+dialog[data-lx-find] input::placeholder{color:#4a6386!important}
+dialog[data-lx-find] div{display:block!important;max-height:38vh!important;margin:6px -6px!important;padding:6px!important;overflow:auto!important}
+dialog[data-lx-find] button[data-target]{display:block!important;width:100%!important;margin-bottom:6px!important}
+dialog[data-lx-find] button:is(:hover,:focus-visible){background:#173f8a!important;color:#fff!important}
+dialog[data-lx-find] small{display:block!important;font-size:13px!important;color:#455b7c!important}
+@media(forced-colors:active){:focus-visible{outline-color:Highlight!important}}
+</style><script>(function installControlFinder(){
+  const keys = 'button,a[href],input:not([type=hidden]),select,textarea,summary,[contenteditable=true],[tabindex],[role=button]';
+  let dlg;
+  function open(){
+    if(dlg || document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
+    const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+    const previous = document.activeElement;
+    const items=[];
+    for(const el of document.querySelectorAll(keys)){
+      if(el.tabIndex<0 || el.matches(':disabled,[aria-disabled=true]') || el.closest('[hidden],[inert],[aria-hidden=true]') || !el.getClientRects().length || getComputedStyle(el).visibility!=='visible')continue;
+      const label = el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.title ||
+        el.getAttribute('placeholder') || (el.matches('button,a,summary,[role=button]') ? el.textContent : '') || el.name || el.id;
+      if(!label)continue;
+      const text=label.trim().replace(/\s+/g,' ').slice(0,112);
+      if(text)items.push({el,text});
+    }
+    dlg=document.createElement('dialog');
+    dlg.setAttribute('data-lx-find','');
+    const heading=zh?'查找操作':'Find a control';
+    dlg.setAttribute('aria-label',heading);
+    function child(type,text,parent=dlg){
+      const e=document.createElement(type);
+      if(text)e.textContent=text;
+      parent.append(e);return e;
+    }
+    child('strong',heading);
+    const close=child('button',zh?'关闭':'Close');
+    close.type='button';
+    close.addEventListener('click',dismiss);
+    const input=child('input');
+    input.setAttribute('aria-label',heading);
+    input.autocomplete='off'; input.spellcheck=false;
+    input.placeholder=zh?'输入按钮或输入框名称':'Search buttons and fields';
+    const info=child('small');
+    info.setAttribute('role','status');
+    const list=child('div');
+    const hint=child('small',zh?'回车只移动焦点，Esc 返回。':'Enter moves focus only. Esc returns.');
+    const box=dlg;
+    for(const type of ['click','input','change','keyup'])box.addEventListener(type,e=>e.stopPropagation());
+    function dismiss(){
+      if(!box.open)return;
+      box.close();box.remove();dlg=null;
+      if(previous?.isConnected)previous.focus({preventScroll:true});
+    }
+    function go(el){
+      if(!el?.isConnected)return;
+      dismiss();
+      el.focus({preventScroll:true});
+      el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
+    function render(){
+      list.replaceChildren();
+      const terms=input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const matches=items.filter(row=>terms.every(t=>row.text.toLowerCase().includes(t)));
+      info.textContent=matches.length?(zh?matches.length+' 个匹配项':matches.length+' matches'):(zh?'没有匹配项，试试更短的词。':'No match. Try a shorter term.');
+      for(const row of matches){
+        const b=child('button',row.text,list);
+        b.type='button';b.setAttribute('data-target','');
+        b.addEventListener('click',()=>go(row.el));
+      }
+    }
+    input.addEventListener('input',render);
+    box.addEventListener('keydown',event=>{
+      if(event.isComposing)return;
+      event.stopPropagation();
+      if(event.key==='Escape'){event.preventDefault();dismiss();return;}
+      if(event.key==='Enter'&&event.target===input){event.preventDefault();list.firstElementChild?.click();return;}
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();
+        const down=event.key==='ArrowDown';
+        const next=event.target===input?(down?list.firstElementChild:list.lastElementChild):(down?event.target.nextElementSibling:event.target.previousElementSibling);
+        (next?.matches('button[data-target]')?next:input).focus();
+      }
+    },true);
+    box.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
+    box.addEventListener('close',()=>{if(dlg===box){box.remove();dlg=null;}},{once:true});
+    document.body.append(box);render();box.showModal();input.focus();
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.repeat && !e.isComposing && (e.code==='Slash'||e.key==='/')){
+      e.preventDefault();e.stopImmediatePropagation();open();
+    }
+  },true);
 })();</script>
 </body>
 </html>
